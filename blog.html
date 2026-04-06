@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog – Preventos Informatics</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .page-header {
+    padding: 10rem 4rem 4rem;
+    background: var(--navy);
+    text-align: center;
+  }
+  .page-header .section-label { color: var(--cyan); }
+  .page-header h1 {
+    font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem);
+    font-weight: 800; color: var(--white); letter-spacing: -.03em; margin-bottom: 1rem;
+  }
+  .page-header p { font-size: 1.05rem; color: var(--text-light); font-weight: 300; max-width: 550px; margin: 0 auto; }
+
+  .blog-main { padding: 5rem 4rem; max-width: 1200px; margin: 0 auto; }
+
+  /* filter bar */
+  .filter-bar { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .filter-btn {
+    font-family: var(--font-display); font-size: .75rem; font-weight: 600;
+    padding: .4rem 1rem; border-radius: 20px; border: 1.5px solid var(--border);
+    background: transparent; color: var(--text-muted); cursor: pointer;
+    transition: background .2s, color .2s, border-color .2s; letter-spacing: .04em;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--navy); color: var(--white); border-color: var(--navy);
+  }
+
+  .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
+  .blog-card {
+    background: var(--white); border-radius: 14px; border: 1px solid #dde8f2;
+    overflow: hidden; text-decoration: none; display: block;
+    transition: border-color .2s, transform .2s;
+  }
+  .blog-card:hover { border-color: var(--blue-light); transform: translateY(-3px); }
+  .blog-card-cover { width: 100%; height: 180px; overflow: hidden; background: linear-gradient(135deg,var(--navy) 0%,var(--blue) 100%); }
+  .blog-card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .blog-card-body { padding: 1.25rem; }
+  .blog-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: .6rem; }
+  .blog-tag { font-size: .65rem; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: rgba(74,159,212,.1); color: var(--blue); letter-spacing: .05em; text-transform: uppercase; }
+  .blog-title { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: .4rem; }
+  .blog-excerpt { font-size: .82rem; line-height: 1.6; color: var(--text-muted); display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden; margin-bottom: .75rem; }
+  .blog-footer { display: flex; align-items: center; justify-content: space-between; padding-top: .75rem; border-top: 1px solid #dde8f2; }
+  .blog-meta { font-size: .72rem; color: var(--text-muted); }
+  .blog-langs { display: flex; gap: 3px; }
+  .lang-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--off-white); border: 1px solid #dde8f2; display: flex; align-items: center; justify-content: center; font-size: 8px; font-weight: 700; color: var(--text-muted); }
+  .lang-dot.active { background: rgba(74,159,212,.15); border-color: var(--blue-light); color: var(--blue); }
+
+  .empty-state { text-align: center; padding: 5rem 2rem; color: var(--text-muted); }
+  .empty-state h3 { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+  .empty-state a { color: var(--blue-light); }
+
+  @media (max-width: 900px) {
+    .blog-main { padding: 3rem 1.5rem; }
+    .blog-grid { grid-template-columns: 1fr; }
+    .page-header { padding: 8rem 1.5rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="site-nav"></nav>
+
+<header class="page-header">
+  <p class="section-label">Knowledge &amp; Insights</p>
+  <h1>Preventos Blog</h1>
+  <p>Technical articles, industry updates, and case studies from our team of water infrastructure experts.</p>
+</header>
+
+<main style="background:var(--off-white);min-height:60vh;">
+  <div class="blog-main">
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-tag="all" onclick="setFilter('all')">All posts</button>
+    </div>
+    <div id="blogGrid" class="blog-grid"></div>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="js/posts.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  injectNav('Blog');
+  injectFooter();
+
+  let activeFilter = 'all';
+
+  function setFilter(tag) {
+    activeFilter = tag;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.tag === tag));
+    renderGrid();
+  }
+
+  function renderGrid() {
+    const posts = PostStore.published();
+    const filtered = activeFilter === 'all' ? posts : posts.filter(p => p.tags.includes(activeFilter));
+    const grid = document.getElementById('blogGrid');
+
+    if (!filtered.length) {
+      grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+        <h3>No posts yet</h3>
+        <p>Posts written and published in the <a href="admin/studio.html">Blog Studio</a> will appear here automatically.</p>
+      </div>`;
+      return;
+    }
+
+    grid.innerHTML = filtered.slice().reverse().map(p => {
+      const cover = p.coverUrl ? `<img src="${p.coverUrl}" alt="${p.title}" onerror="this.style.display='none'">` : '';
+      const tags  = (p.tags||[]).map(t => `<span class="blog-tag">${t}</span>`).join('');
+      const langs = ['en','fi','sv'].map(l =>
+        `<span class="lang-dot ${p.content[l] ? 'active' : ''}" title="${l.toUpperCase()}">${l.toUpperCase()}</span>`
+      ).join('');
+      return `
+        <a href="post.html?id=${p.id}" class="blog-card">
+          <div class="blog-card-cover">${cover}</div>
+          <div class="blog-card-body">
+            <div class="blog-tags">${tags}</div>
+            <div class="blog-title">${p.title || 'Untitled'}</div>
+            <div class="blog-excerpt">${p.excerpt || ''}</div>
+            <div class="blog-footer">
+              <span class="blog-meta">${p.date} · ${p.author}</span>
+              <div class="blog-langs">${langs}</div>
+            </div>
+          </div>
+        </a>`;
+    }).join('');
+  }
+
+  // Build filter tags from all published posts
+  (function buildFilters() {
+    const allTags = [...new Set(PostStore.published().flatMap(p => p.tags))];
+    const bar = document.getElementById('filterBar');
+    allTags.forEach(t => {
+      const btn = document.createElement('button');
+      btn.className = 'filter-btn';
+      btn.dataset.tag = t;
+      btn.textContent = t;
+      btn.onclick = () => setFilter(t);
+      bar.appendChild(btn);
+    });
+  })();
+
+  renderGrid();
+</script>
+</body>
+</html>

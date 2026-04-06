@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preventos Informatics – Real-Time IoT Monitoring for Water Networks</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* ── HERO ── */
+  .hero {
+    position: relative; min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; background: var(--navy);
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://static.wixstatic.com/media/6a523f_e7fe82d8e8c64925b87143d5d8efc37f~mv2.jpg');
+    background-size: cover; background-position: center;
+  }
+  .hero-bg::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(15,30,55,.82) 0%, rgba(20,40,70,.70) 50%, rgba(15,30,55,.80) 100%);
+  }
+  .pipeline-anim { position: absolute; inset: 0; pointer-events: none; }
+  .pipeline-line {
+    position: absolute;
+    background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    height: 1px; animation: flowRight 4s linear infinite; opacity: .4;
+  }
+  @keyframes flowRight {
+    0%   { transform: translateX(-100%); opacity: 0; }
+    20%  { opacity: .25; }
+    80%  { opacity: .25; }
+    100% { transform: translateX(200%); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 2; text-align: center; max-width: 820px; padding: 0 2rem; }
+  .hero-eyebrow {
+    display: inline-block; font-size: .8rem; font-weight: 500;
+    letter-spacing: .14em; text-transform: uppercase; color: var(--cyan);
+    margin-bottom: 1.5rem; padding: .35rem 1rem;
+    border: 1px solid rgba(123,200,232,.35); border-radius: 40px;
+  }
+  .hero-headline {
+    font-family: var(--font-display); font-size: clamp(3rem,7vw,5.5rem);
+    font-weight: 800; color: var(--white); line-height: 1.05;
+    letter-spacing: -.03em; margin-bottom: 1.5rem;
+  }
+  .hero-headline span { color: var(--cyan); }
+  .hero-sub { font-size: 1.125rem; font-weight: 300; line-height: 1.75; color: var(--text-light); max-width: 600px; margin: 0 auto 2.5rem; }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 4rem; z-index: 2;
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--white); letter-spacing: -.04em; }
+  .stat-num span { color: var(--cyan); }
+  .stat-label { font-size: .75rem; font-weight: 400; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-top: 2px; }
+
+  /* ── VALUE CARDS ── */
+  .value-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; }
+  .value-card {
+    background: var(--white); border-radius: 20px; padding: 2.5rem 2rem 2rem;
+    border: 1px solid #dde8f2; text-align: center;
+    transition: border-color .25s, transform .25s;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .value-card:hover { border-color: var(--blue-light); transform: translateY(-4px); }
+  .value-circle {
+    width: 160px; height: 160px; border-radius: 50%; overflow: hidden;
+    border: 4px solid var(--off-white); outline: 3px solid var(--blue-light);
+    outline-offset: 3px; margin-bottom: 1.75rem; flex-shrink: 0;
+  }
+  .value-circle img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .value-card h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: .75rem; }
+  .value-card p  { font-size: .9rem; line-height: 1.75; font-weight: 300; color: #4a6080; }
+
+  /* ── SERVICES ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1px;
+    background: rgba(255,255,255,.08); border-radius: 16px; overflow: hidden;
+  }
+  .service-tile {
+    background: var(--navy-mid); padding: 2.5rem 2rem;
+    display: flex; flex-direction: column; position: relative; overflow: hidden;
+    cursor: pointer; transition: background .2s;
+  }
+  .service-tile::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--blue-light); transform: scaleX(0); transform-origin: left; transition: transform .3s;
+  }
+  .service-tile:hover { background: rgba(255,255,255,.04); }
+  .service-tile:hover::after { transform: scaleX(1); }
+  .service-sector { font-size: .7rem; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); margin-bottom: 1rem; }
+  .service-tile h3 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: .75rem; line-height: 1.2; }
+  .service-tile p  { font-size: .875rem; line-height: 1.65; font-weight: 300; color: #8aaccb; flex: 1; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px; font-size: .8rem; font-weight: 500;
+    color: var(--blue-light); text-decoration: none; margin-top: 1.5rem;
+    letter-spacing: .05em; text-transform: uppercase; transition: gap .2s;
+  }
+  .service-link:hover { gap: 10px; }
+
+  /* ── REFERENCES ── */
+  .references-section { padding: 6rem 4rem; background: var(--white); }
+  .references-section .section-inner { max-width: 1200px; margin: 0 auto; }
+  .ref-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; }
+  .ref-card { border: 1px solid #e2eaf4; border-radius: 12px; padding: 1.5rem; position: relative; transition: border-color .2s; }
+  .ref-card:hover { border-color: var(--blue-light); }
+  .ref-year { position: absolute; top: 1.25rem; right: 1.25rem; font-size: .75rem; color: var(--text-muted); font-family: var(--font-display); }
+  .ref-sector-tag { display: inline-block; font-size: .7rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; padding: .25rem .6rem; border-radius: 4px; margin-bottom: .75rem; }
+  .ref-card h4 { font-family: var(--font-display); font-size: .975rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: .5rem; }
+  .ref-client { font-size: .8rem; color: var(--text-muted); }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-band { background: var(--off-white); padding: 5rem 4rem; }
+  .testimonials-band .section-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem; }
+  .testimonial-card { background: var(--white); border-radius: 16px; padding: 2rem; border: 1px solid #e2eaf4; display: flex; flex-direction: column; gap: 1.25rem; }
+  .quote-mark { font-family: var(--font-display); font-size: 3rem; line-height: 1; color: var(--blue-light); opacity: .6; font-weight: 800; }
+  .testimonial-text { font-size: .925rem; line-height: 1.75; font-weight: 300; color: #2a3d55; font-style: italic; flex: 1; }
+  .testimonial-author { display: flex; align-items: center; gap: 12px; border-top: 1px solid #e2eaf4; padding-top: 1.25rem; }
+  .author-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: .8rem; font-weight: 700; color: var(--cyan); }
+  .author-name { font-family: var(--font-display); font-size: .875rem; font-weight: 700; color: var(--navy); }
+  .author-role { font-size: .75rem; font-weight: 300; color: var(--text-muted); margin-top: 1px; }
+
+  /* ── ABOUT ── */
+  .about-section { padding: 6rem 4rem; background: var(--navy); }
+  .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { font-size: 1rem; line-height: 1.8; font-weight: 300; color: var(--text-light); margin-bottom: 1.5rem; }
+  .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .team-card { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 1.5rem; transition: border-color .2s; }
+  .team-card:hover { border-color: var(--cyan); }
+  .team-initials { width: 44px; height: 44px; border-radius: 50%; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: .8rem; font-weight: 800; color: var(--navy); margin-bottom: .75rem; }
+  .team-name { font-family: var(--font-display); font-size: .975rem; font-weight: 700; color: var(--white); }
+  .team-role { font-size: .75rem; font-weight: 300; color: var(--cyan); margin: 2px 0 .5rem; }
+  .team-tel  { font-size: .75rem; font-weight: 300; color: var(--text-muted); }
+
+  /* ── BLOG PREVIEW on homepage ── */
+  .blog-preview-section { padding: 6rem 4rem; background: var(--white); }
+  .blog-preview-section .section-inner { max-width: 1200px; margin: 0 auto; }
+  .blog-preview-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .blog-preview-header .view-all {
+    font-family: var(--font-display); font-size: .82rem; font-weight: 700;
+    color: var(--blue-light); text-decoration: none; letter-spacing: .04em;
+    border-bottom: 1px solid var(--blue-light); padding-bottom: 1px; transition: color .2s;
+  }
+  .blog-preview-header .view-all:hover { color: var(--blue); }
+  .blog-cards-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+  .blog-card-home {
+    background: var(--white); border-radius: 14px; border: 1px solid #dde8f2;
+    overflow: hidden; text-decoration: none; display: block;
+    transition: border-color .2s, transform .2s;
+  }
+  .blog-card-home:hover { border-color: var(--blue-light); transform: translateY(-3px); }
+  .blog-card-cover { width: 100%; height: 160px; overflow: hidden; background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); }
+  .blog-card-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .blog-card-body { padding: 1.25rem; }
+  .blog-card-tag { font-size: .65rem; font-weight: 600; padding: 2px 7px; border-radius: 10px; background: rgba(74,159,212,.1); color: var(--blue); letter-spacing: .05em; text-transform: uppercase; display: inline-block; margin-bottom: .5rem; }
+  .blog-card-title { font-family: var(--font-display); font-size: .95rem; font-weight: 700; color: var(--navy); line-height: 1.3; margin-bottom: .4rem; }
+  .blog-card-excerpt { font-size: .8rem; line-height: 1.55; color: var(--text-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: .75rem; }
+  .blog-card-meta { display: flex; align-items: center; justify-content: space-between; padding-top: .75rem; border-top: 1px solid #dde8f2; }
+  .blog-card-date { font-size: .72rem; color: var(--text-muted); }
+  .blog-card-read { font-size: .72rem; font-weight: 600; color: var(--blue-light); }
+  .blog-empty { text-align: center; padding: 3rem; color: var(--text-muted); font-size: .9rem; }
+
+  /* ── CTA BAND ── */
+  .cta-band { padding: 5rem 4rem; background: var(--off-white); text-align: center; }
+  .cta-band .section-inner { max-width: 600px; margin: 0 auto; }
+  .cta-band p { font-size: 1rem; font-weight: 300; line-height: 1.75; color: #4a6080; margin-bottom: 2rem; }
+
+  @media (max-width: 900px) {
+    .value-grid, .services-grid, .ref-grid, .testimonials-grid, .blog-cards-row { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-stats { display: none; }
+    .references-section, .blog-preview-section, .cta-band { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="site-nav"></nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="pipeline-anim">
+    <div class="pipeline-line" style="top:38%;width:60%;left:20%;animation-delay:0s;"></div>
+    <div class="pipeline-line" style="top:55%;width:45%;left:10%;animation-delay:1.4s;"></div>
+    <div class="pipeline-line" style="top:68%;width:70%;left:5%;animation-delay:2.8s;"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">IoT-Based Real-Time Monitoring</div>
+    <h1 class="hero-headline">Clean water<br>for <span>future</span><br>generations</h1>
+    <p class="hero-sub">Data-driven management of water distribution, sewer, and stormwater networks. Real-time insights that protect infrastructure and reduce costs.</p>
+    <div class="hero-actions">
+      <a href="mailto:info@preventos.fi" class="btn-primary">Request a demo</a>
+      <a href="#services" class="btn-secondary">Explore services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2018<span>–</span></div><div class="stat-label">Founded in Finland</div></div>
+    <div class="stat-item"><div class="stat-num">24<span>/7</span></div><div class="stat-label">Real-time monitoring</div></div>
+    <div class="stat-item"><div class="stat-num">10<span>+</span></div><div class="stat-label">Active references</div></div>
+  </div>
+</section>
+
+<!-- WHY PREVENTOS -->
+<section class="section" id="why">
+  <div class="section-inner">
+    <p class="section-label">Why Preventos</p>
+    <h2 class="section-title">Renewal through insight</h2>
+    <p class="section-lead">Managing water infrastructure through data-driven decision-making stands out as a transformative approach. By harnessing real-time IoT data and advanced analytics, we help utilities optimise operations, detect issues early, and invest wisely.</p>
+    <div class="value-grid">
+      <div class="value-card">
+        <div class="value-circle"><img src="https://static.wixstatic.com/media/11062b_5def64eacbb642f991377c3812b44c97~mv2.jpeg" alt="Sustainable water management"></div>
+        <h3>Sustainable &amp; Renewable</h3>
+        <p>Advanced analytics and real-time data help optimise water infrastructure for efficiency, resilience, and environmental sustainability across the full network lifecycle.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-circle"><img src="https://static.wixstatic.com/media/11062b_d680497ae73e423b81f2050772980f4e~mv2.jpg" alt="Safe and reliable water networks"></div>
+        <h3>Safe &amp; Reliable</h3>
+        <p>Continuous monitoring identifies potential issues before they escalate — guaranteeing uninterrupted delivery of top-class water and sewage services to every customer.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-circle"><img src="https://static.wixstatic.com/media/6a523f_afcddf38f987435295e7bf39dd1880e5~mv2.jpg" alt="Data-driven savings"></div>
+        <h3>Great Savings</h3>
+        <p>A clear, data-driven view of your system's current state enables informed prioritisation of future investments — reducing costs while maximising service quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="dark-band" id="services">
+  <div class="section-inner">
+    <p class="section-label">Our Services</p>
+    <h2 class="section-title">Monitoring solutions<br>for every network</h2>
+    <p class="section-lead" style="margin-bottom:3rem;">Innovative, data-driven management of water and sewer systems — from field IoT devices to cloud analytics and intuitive dashboards.</p>
+    <div class="services-grid">
+      <div class="service-tile"><span class="service-sector">Water Supply</span><h3>Managing Water Networks</h3><p>Monitor pressure, transients, flow, and water quality in real time. Direct service and renovation resources sustainably based on live network data.</p><a href="#contact" class="service-link">Explore →</a></div>
+      <div class="service-tile"><span class="service-sector">Wastewater</span><h3>Managing Sewer Systems</h3><p>Pumping station analytics detect inflow and infiltration. Find leaking gravity sewers with purpose-built field instrumentation and automated data analysis.</p><a href="#contact" class="service-link">Explore →</a></div>
+      <div class="service-tile"><span class="service-sector">Stormwater</span><h3>Stormwater Intelligence</h3><p>Precipitation, flow, and level measurement for flood risk areas. Build and calibrate rainfall-runoff hydraulic models with automated alarms.</p><a href="#contact" class="service-link">Explore →</a></div>
+      <div class="service-tile"><span class="service-sector">District Heating</span><h3>Expanding to Heat Networks</h3><p>Proven IoT monitoring methodology applied to district heating networks. Pressure, flow, and temperature monitoring for energy efficiency and anomaly detection.</p><a href="#contact" class="service-link">Learn more →</a></div>
+      <div class="service-tile"><span class="service-sector">Operations</span><h3>Maintenance &amp; Support</h3><p>From deployment of field IoT devices to seamless installation, ongoing maintenance, and in-depth data analysis throughout your system lifecycle.</p><a href="#contact" class="service-link">Learn more →</a></div>
+      <div class="service-tile"><span class="service-sector">Platform</span><h3>API &amp; Dashboards</h3><p>Intuitive APIs and user interfaces unlock the full potential of your infrastructure data. Seamless SCADA integration and cloud analytics included.</p><a href="#contact" class="service-link">Learn more →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCES -->
+<section class="references-section" id="references">
+  <div class="section-inner">
+    <p class="section-label">References</p>
+    <h2 class="section-title" style="margin-bottom:1rem;">Trusted by Finnish utilities</h2>
+    <p class="section-lead">A growing portfolio of successful monitoring projects across water supply, wastewater, and stormwater sectors.</p>
+    <div class="ref-grid">
+      <div class="ref-card"><span class="ref-year">2024</span><span class="ref-sector-tag tag-water">Water Supply</span><h4>Pressure &amp; pressure transients measurement service</h4><p class="ref-client">Kuopion Vesi Oy</p></div>
+      <div class="ref-card"><span class="ref-year">2024</span><span class="ref-sector-tag tag-stormwater">Stormwater</span><h4>Flow measuring service for waste management site</h4><p class="ref-client">Jätekukko Oy</p></div>
+      <div class="ref-card"><span class="ref-year">2023</span><span class="ref-sector-tag tag-stormwater">Stormwater</span><h4>Precipitation-runoff-flow model of a stormwater system</h4><p class="ref-client">Kuopion kaupunki</p></div>
+      <div class="ref-card"><span class="ref-year">2023</span><span class="ref-sector-tag tag-wastewater">Wastewater</span><h4>Level and flow measurement service for gravity sewers</h4><p class="ref-client">Kuopion Vesi Oy</p></div>
+      <div class="ref-card"><span class="ref-year">2023</span><span class="ref-sector-tag tag-wastewater">Wastewater</span><h4>Leakage estimation based on pumping station data</h4><p class="ref-client">Sastamalan Vesi</p></div>
+      <div class="ref-card"><span class="ref-year">2023</span><span class="ref-sector-tag tag-wastewater">Wastewater</span><h4>Wastewater sewers overflow &amp; flood alarm service</h4><p class="ref-client">Seinäjoen Vesi</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-band">
+  <div class="section-inner">
+    <p class="section-label">What clients say</p>
+    <h2 class="section-title">Built on trust</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">Preventos provided exactly the monitoring capability we needed for our stormwater network. The data quality and support have been outstanding throughout the project.</p><div class="testimonial-author"><div class="author-avatar">KK</div><div><p class="author-name">Kuopion kaupunki</p><p class="author-role">Stormwater services, Kuopio</p></div></div></div>
+      <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">The real-time pressure monitoring service has helped us prioritise renovation investments and respond to network issues far more quickly than before.</p><div class="testimonial-author"><div class="author-avatar">KV</div><div><p class="author-name">Kuopion Vesi Oy</p><p class="author-role">Water supply, Kuopio</p></div></div></div>
+      <div class="testimonial-card"><div class="quote-mark">"</div><p class="testimonial-text">The pumping station data analysis gave us a clear picture of inflow and infiltration patterns we had never been able to quantify before. Highly recommended.</p><div class="testimonial-author"><div class="author-avatar">SV</div><div><p class="author-name">Seinäjoen Vesi</p><p class="author-role">Wastewater services, Seinäjoki</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <p class="section-label" style="color:var(--cyan);">Our Story</p>
+      <h2 class="section-title" style="color:var(--white);margin-bottom:1.5rem;">Finnish expertise<br>in water IoT</h2>
+      <p>Preventos Informatics Oy was founded in 2018 in Finland with a clear mission: bring data-driven intelligence to water infrastructure management. We combine deep domain knowledge of hydraulics and network operations with modern IoT and cloud technology.</p>
+      <p>Today we serve water utilities, municipalities, and industrial clients across Finland — and are actively expanding into district heating and mining sectors in both Finland and Sweden.</p>
+      <p>For more information, contact us at <a href="mailto:info@preventos.fi" style="color:var(--cyan);">info@preventos.fi</a></p>
+    </div>
+    <div>
+      <p class="section-label" style="color:var(--cyan);margin-bottom:1.25rem;">Team</p>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-initials">PP</div><p class="team-name">Pasi Pajula</p><p class="team-role">CEO, CTO</p><p class="team-tel">+358 45 78702969</p></div>
+        <div class="team-card"><div class="team-initials">MP</div><p class="team-name">Mikko Pääkkönen</p><p class="team-role">CIO</p><p class="team-tel">+358 50 3560545</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG PREVIEW -->
+<section class="blog-preview-section" id="blog">
+  <div class="section-inner">
+    <div class="blog-preview-header">
+      <div>
+        <p class="section-label">Latest from the blog</p>
+        <h2 class="section-title" style="margin-bottom:0;">Insights &amp; updates</h2>
+      </div>
+      <a href="blog.html" class="view-all">View all posts →</a>
+    </div>
+    <div id="homeBlogCards" class="blog-cards-row">
+      <div class="blog-empty">No posts published yet. <a href="admin/studio.html" style="color:var(--blue-light);">Write your first post →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="contact">
+  <div class="section-inner">
+    <p class="section-label" style="text-align:center;margin-bottom:.5rem;">Get started</p>
+    <h2 class="section-title">Ready to see your network in real time?</h2>
+    <p>Let us show you how IoT-based monitoring can transform how you manage water infrastructure — reducing costs, improving reliability, and supporting sustainability goals.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="mailto:info@preventos.fi" class="btn-primary">Request a demo</a>
+      <a href="mailto:info@preventos.fi" class="btn-secondary" style="color:var(--navy);border-color:rgba(10,22,40,.3);">Email us directly</a>
+    </div>
+  </div>
+</section>
+
+<footer id="site-footer"></footer>
+
+<script src="js/posts.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  injectNav('Home');
+  injectFooter();
+
+  // Render latest 3 published blog posts on homepage
+  (function renderHomeBlog() {
+    const published = PostStore.published().slice(-3).reverse();
+    const container = document.getElementById('homeBlogCards');
+    if (!published.length) return;
+    container.innerHTML = published.map(p => {
+      const cover = p.coverUrl
+        ? `<img src="${p.coverUrl}" alt="${p.title}" onerror="this.style.display='none'">`
+        : '';
+      const tag = p.tags[0] ? `<span class="blog-card-tag">${p.tags[0]}</span>` : '';
+      return `
+        <a href="post.html?id=${p.id}" class="blog-card-home">
+          <div class="blog-card-cover">${cover}</div>
+          <div class="blog-card-body">
+            ${tag}
+            <div class="blog-card-title">${p.title || 'Untitled'}</div>
+            <div class="blog-card-excerpt">${p.excerpt || ''}</div>
+            <div class="blog-card-meta">
+              <span class="blog-card-date">${p.date}</span>
+              <span class="blog-card-read">Read more →</span>
+            </div>
+          </div>
+        </a>`;
+    }).join('');
+  })();
+</script>
+</body>
+</html>

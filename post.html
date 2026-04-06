@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Post – Preventos Informatics</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .post-hero {
+    position: relative; height: 420px; background: var(--navy);
+    display: flex; align-items: flex-end; overflow: hidden;
+    padding-top: 72px;
+  }
+  .post-hero-img { position: absolute; inset: 0; }
+  .post-hero-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .post-hero-img::after { content:''; position:absolute; inset:0; background: linear-gradient(to top, rgba(26,46,74,.9) 0%, rgba(26,46,74,.3) 100%); }
+  .post-hero-text { position: relative; z-index: 2; padding: 2.5rem 4rem; max-width: 900px; }
+  .post-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1rem; }
+  .post-tag { font-size: .7rem; font-weight: 600; padding: 3px 10px; border-radius: 20px; background: rgba(123,200,232,.2); color: var(--cyan); letter-spacing: .06em; text-transform: uppercase; }
+  .post-title { font-family: var(--font-display); font-size: clamp(1.75rem,4vw,3rem); font-weight: 800; color: var(--white); letter-spacing: -.03em; line-height: 1.1; margin-bottom: .75rem; }
+  .post-meta { font-size: .85rem; color: var(--text-light); display: flex; align-items: center; gap: 1rem; }
+
+  /* lang switcher */
+  .lang-bar { background: var(--white); border-bottom: 1px solid #dde8f2; padding: .75rem 4rem; display: flex; align-items: center; gap: .5rem; }
+  .lang-bar span { font-size: .75rem; font-weight: 600; color: var(--text-muted); letter-spacing: .08em; text-transform: uppercase; margin-right: .5rem; }
+  .lang-btn {
+    font-family: var(--font-display); font-size: .78rem; font-weight: 600;
+    padding: .35rem .9rem; border-radius: 20px; border: 1.5px solid #dde8f2;
+    background: transparent; color: var(--text-muted); cursor: pointer;
+    transition: background .2s, border-color .2s, color .2s;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .lang-btn:hover { border-color: var(--blue-light); color: var(--navy); }
+  .lang-btn.active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+  .lang-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* article */
+  .post-layout { display: grid; grid-template-columns: 1fr 300px; gap: 4rem; max-width: 1100px; margin: 0 auto; padding: 4rem 4rem; }
+  .post-excerpt { font-size: 1.1rem; font-weight: 300; line-height: 1.75; color: var(--text-muted); font-style: italic; padding-left: 1.25rem; border-left: 3px solid var(--blue-light); margin-bottom: 2.5rem; }
+  .post-body { font-size: 1rem; line-height: 1.85; color: #2a3d55; }
+  .post-body h2 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--navy); margin: 2.5rem 0 .75rem; letter-spacing: -.02em; }
+  .post-body h3 { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; color: var(--navy-mid); margin: 2rem 0 .5rem; }
+  .post-body p  { margin-bottom: 1.1rem; }
+  .post-body ul, .post-body ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  .post-body li { margin-bottom: .4rem; }
+  .post-body blockquote { border-left: 3px solid var(--blue-light); padding-left: 1.25rem; color: var(--text-muted); font-style: italic; margin: 1.5rem 0; }
+  .post-body a { color: var(--blue-light); }
+  .post-body strong { font-weight: 600; color: var(--navy); }
+
+  /* sidebar */
+  .post-sidebar { }
+  .sidebar-card { background: var(--off-white); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; border: 1px solid #dde8f2; }
+  .sidebar-card h4 { font-family: var(--font-display); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .5rem; border-bottom: 1px solid #dde8f2; }
+  .author-card { display: flex; flex-direction: column; gap: .5rem; }
+  .author-initials { width: 44px; height: 44px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: .8rem; font-weight: 700; color: var(--cyan); }
+  .author-name-s { font-family: var(--font-display); font-size: .9rem; font-weight: 700; color: var(--navy); }
+  .author-role-s { font-size: .78rem; color: var(--text-muted); }
+  .share-li-btn {
+    display: flex; align-items: center; gap: 8px; width: 100%;
+    font-family: var(--font-display); font-size: .8rem; font-weight: 700;
+    background: #0077b5; color: white; border: none; border-radius: 8px;
+    padding: .6rem 1rem; cursor: pointer; transition: background .2s;
+  }
+  .share-li-btn:hover { background: #005fa3; }
+
+  .not-found { text-align: center; padding: 8rem 2rem; }
+  .not-found h2 { font-family: var(--font-display); font-size: 2rem; font-weight: 800; color: var(--navy); margin-bottom: 1rem; }
+
+  @media (max-width: 900px) {
+    .post-hero-text { padding: 1.5rem; }
+    .post-layout { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+    .lang-bar { padding: .75rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav id="site-nav"></nav>
+
+<div id="postContent">
+  <div class="not-found"><h2>Loading…</h2></div>
+</div>
+
+<footer id="site-footer"></footer>
+
+<script src="js/posts.js"></script>
+<script src="js/layout.js"></script>
+<script>
+  injectNav('Blog');
+  injectFooter();
+
+  const params = new URLSearchParams(location.search);
+  const id     = params.get('id');
+  const post   = id ? PostStore.get(id) : null;
+  let   lang   = 'en';
+
+  if (!post) {
+    document.getElementById('postContent').innerHTML = `
+      <div class="not-found">
+        <h2>Post not found</h2>
+        <p style="color:var(--text-muted);margin-bottom:2rem;">This post may have been removed or the link is incorrect.</p>
+        <a href="blog.html" class="btn-primary">← Back to blog</a>
+      </div>`;
+  } else {
+    document.title = post.title + ' – Preventos Informatics';
+    render('en');
+  }
+
+  function render(l) {
+    lang = l;
+    const content = post.content[l] || post.content.en || '';
+    const tags    = (post.tags||[]).map(t => `<span class="post-tag">${t}</span>`).join('');
+    const cover   = post.coverUrl
+      ? `<div class="post-hero-img"><img src="${post.coverUrl}" alt="${post.title}"><div></div></div>`
+      : `<div class="post-hero-img" style="background:linear-gradient(135deg,var(--navy),var(--blue))"></div>`;
+
+    // Language buttons
+    const langLabels = { en: '🇬🇧 EN', fi: '🇫🇮 FI', sv: '🇸🇪 SV' };
+    const langBtns = ['en','fi','sv'].map(code => {
+      const hasContent = !!post.content[code];
+      return `<button class="lang-btn ${code===l?'active':''}" onclick="render('${code}')" ${!hasContent?'disabled title="No translation available"':''}>${langLabels[code]}</button>`;
+    }).join('');
+
+    // Author initials
+    const initials = (post.author||'P').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+
+    document.getElementById('postContent').innerHTML = `
+      <section class="post-hero">
+        ${cover}
+        <div class="post-hero-text">
+          <div class="post-tags">${tags}</div>
+          <h1 class="post-title">${post.title || 'Untitled'}</h1>
+          <div class="post-meta">
+            <span>${post.author}</span><span>·</span><span>${post.date}</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="lang-bar">
+        <span>Language:</span>
+        ${langBtns}
+      </div>
+
+      <div class="post-layout">
+        <article>
+          ${post.excerpt ? `<p class="post-excerpt">${post.excerpt}</p>` : ''}
+          <div class="post-body">${content || '<p style="color:#aab;font-style:italic;">No content for this language yet.</p>'}</div>
+        </article>
+
+        <aside class="post-sidebar">
+          <div class="sidebar-card">
+            <h4>Author</h4>
+            <div class="author-card">
+              <div class="author-initials">${initials}</div>
+              <div class="author-name-s">${post.author}</div>
+              <div class="author-role-s">Preventos Informatics Oy</div>
+            </div>
+          </div>
+          <div class="sidebar-card">
+            <h4>Share</h4>
+            <button class="share-li-btn" onclick="shareLinkedIn()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              Share on LinkedIn
+            </button>
+          </div>
+          <div class="sidebar-card">
+            <h4>Tags</h4>
+            <div style="display:flex;flex-wrap:wrap;gap:5px;">
+              ${(post.tags||[]).map(t=>`<span class="post-tag" style="background:rgba(74,159,212,.1);color:var(--blue);">${t}</span>`).join('') || '<span style="color:var(--text-muted);font-size:.8rem;">No tags</span>'}
+            </div>
+          </div>
+          <a href="blog.html" style="display:block;text-align:center;font-family:var(--font-display);font-size:.8rem;font-weight:600;color:var(--blue-light);text-decoration:none;">← Back to all posts</a>
+        </aside>
+      </div>`;
+
+    // re-attach lang button listeners (already inline onclick)
+  }
+
+  function shareLinkedIn() {
+    if (post.linkedin) {
+      navigator.clipboard.writeText(post.linkedin)
+        .then(() => alert('LinkedIn post text copied to clipboard!\n\nPaste it at linkedin.com/feed'));
+    } else {
+      alert('No LinkedIn post generated for this article yet.\nOpen the Blog Studio to generate one.');
+    }
+  }
+</script>
+</body>
+</html>

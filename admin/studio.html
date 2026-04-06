@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Preventos Blog Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Open+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy: #1a2e4a;
+  --navy-mid: #1e3a5f;
+  --blue: #2c6fad;
+  --blue-light: #4a9fd4;
+  --cyan: #7bc8e8;
+  --white: #ffffff;
+  --off-white: #f2f7fb;
+  --sidebar-bg: #111e30;
+  --sidebar-width: 280px;
+  --text-muted: #6b8aaa;
+  --text-light: #b8d4e8;
+  --border: #dde8f2;
+  --success: #2ecc71;
+  --warning: #f39c12;
+  --font-display: 'Raleway', sans-serif;
+  --font-body: 'Open Sans', sans-serif;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--off-white);
+  color: var(--navy);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── TOP BAR ── */
+.topbar {
+  height: 56px;
+  background: var(--navy);
+  display: flex;
+  align-items: center;
+  padding: 0 1.5rem;
+  gap: 1rem;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  border-bottom: 1px solid rgba(123,200,232,0.15);
+}
+
+.topbar-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.topbar-logo img {
+  height: 34px; width: auto;
+  mix-blend-mode: screen;
+  filter: brightness(1.3);
+}
+.topbar-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem; font-weight: 700;
+  color: var(--cyan);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-left: 1px solid rgba(123,200,232,0.3);
+  padding-left: 1rem;
+}
+
+.topbar-tabs {
+  display: flex; gap: 4px; margin-left: auto;
+}
+.topbar-tab {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 600;
+  padding: 0.4rem 1rem;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s, color 0.2s;
+  background: transparent;
+  color: var(--text-light);
+}
+.topbar-tab:hover { background: rgba(255,255,255,0.08); color: var(--white); }
+.topbar-tab.active {
+  background: var(--blue-light);
+  color: var(--white);
+}
+
+/* ── LAYOUT ── */
+.app-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  min-height: calc(100vh - 56px);
+}
+
+.sidebar-header {
+  padding: 1.25rem 1.25rem 0.75rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.sidebar-header span {
+  font-family: var(--font-display);
+  font-size: 0.7rem; font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.btn-new-post {
+  font-family: var(--font-display);
+  font-size: 0.75rem; font-weight: 700;
+  background: var(--blue-light);
+  color: var(--white);
+  border: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+}
+.btn-new-post:hover { background: var(--blue); }
+
+.post-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.post-item {
+  padding: 0.85rem 1.25rem;
+  cursor: pointer;
+  border-left: 3px solid transparent;
+  transition: background 0.15s, border-color 0.15s;
+}
+.post-item:hover { background: rgba(255,255,255,0.04); }
+.post-item.active {
+  background: rgba(74,159,212,0.12);
+  border-left-color: var(--blue-light);
+}
+
+.post-item-title {
+  font-family: var(--font-display);
+  font-size: 0.85rem; font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.post-item-meta {
+  display: flex; align-items: center; gap: 0.5rem;
+}
+.post-item-date {
+  font-size: 0.7rem; color: var(--text-muted);
+}
+.status-badge {
+  font-size: 0.62rem; font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.status-draft { background: rgba(243,156,18,0.2); color: #f39c12; }
+.status-published { background: rgba(46,204,113,0.2); color: #2ecc71; }
+
+.sidebar-footer {
+  padding: 1rem 1.25rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ── MAIN CONTENT ── */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── EDITOR VIEW ── */
+.editor-view { display: none; flex: 1; flex-direction: column; }
+.editor-view.active { display: flex; }
+
+.editor-toolbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;
+}
+
+.toolbar-group {
+  display: flex; gap: 4px;
+  padding-right: 0.75rem;
+  border-right: 1px solid var(--border);
+}
+.toolbar-group:last-child { border-right: none; }
+
+.tbtn {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700;
+  color: var(--navy);
+  transition: background 0.15s, border-color 0.15s;
+}
+.tbtn:hover { background: var(--off-white); border-color: var(--blue-light); }
+.tbtn.active { background: var(--blue-light); color: white; border-color: var(--blue-light); }
+
+.toolbar-actions {
+  margin-left: auto;
+  display: flex; gap: 0.5rem;
+}
+
+.btn-save {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 700;
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--blue-light);
+  color: var(--blue-light);
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  letter-spacing: 0.04em;
+}
+.btn-save:hover { background: var(--blue-light); color: white; }
+
+.btn-publish {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 700;
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  border: none;
+  background: var(--navy);
+  color: var(--white);
+  cursor: pointer;
+  transition: background 0.2s;
+  letter-spacing: 0.04em;
+}
+.btn-publish:hover { background: var(--blue); }
+
+/* ── EDITOR AREA ── */
+.editor-area {
+  flex: 1;
+  display: flex;
+  gap: 0;
+}
+
+.editor-left {
+  flex: 1;
+  padding: 2rem;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.field-label {
+  font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+input[type="text"], textarea, select {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.6rem 0.9rem;
+  background: var(--white);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input[type="text"]:focus, textarea:focus, select:focus {
+  border-color: var(--blue-light);
+}
+
+.title-input {
+  font-family: var(--font-display) !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+}
+
+.lang-tabs {
+  display: flex; gap: 4px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 0;
+}
+.lang-tab {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--text-muted);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s, border-color 0.2s;
+  border-radius: 4px 4px 0 0;
+  display: flex; align-items: center; gap: 5px;
+}
+.lang-tab:hover { color: var(--navy); }
+.lang-tab.active { color: var(--blue-light); border-bottom-color: var(--blue-light); }
+
+.lang-flag { font-size: 14px; }
+
+.lang-panel { display: none; }
+.lang-panel.active { display: flex; flex-direction: column; gap: 0.75rem; padding-top: 1rem; }
+
+.rich-editor {
+  min-height: 280px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+  outline: none;
+  font-size: 0.95rem;
+  line-height: 1.75;
+  color: var(--navy);
+  background: var(--white);
+  transition: border-color 0.2s;
+}
+.rich-editor:focus { border-color: var(--blue-light); }
+.rich-editor:empty::before {
+  content: attr(data-placeholder);
+  color: #aac0d8;
+  pointer-events: none;
+}
+.rich-editor h2 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; margin: 1rem 0 0.5rem; color: var(--navy); }
+.rich-editor h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; margin: 0.8rem 0 0.4rem; color: var(--navy-mid); }
+.rich-editor p { margin-bottom: 0.75rem; }
+.rich-editor ul, .rich-editor ol { padding-left: 1.5rem; margin-bottom: 0.75rem; }
+.rich-editor li { margin-bottom: 0.3rem; }
+.rich-editor strong { font-weight: 600; color: var(--navy); }
+.rich-editor em { font-style: italic; }
+.rich-editor blockquote {
+  border-left: 3px solid var(--blue-light);
+  padding-left: 1rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 0.75rem 0;
+}
+
+.ai-translate-btn {
+  font-family: var(--font-display);
+  font-size: 0.75rem; font-weight: 600;
+  color: var(--blue-light);
+  background: rgba(74,159,212,0.08);
+  border: 1px solid rgba(74,159,212,0.3);
+  border-radius: 20px;
+  padding: 0.3rem 0.9rem;
+  cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background 0.2s;
+  align-self: flex-start;
+}
+.ai-translate-btn:hover { background: rgba(74,159,212,0.16); }
+.ai-translate-btn .spinner {
+  width: 10px; height: 10px;
+  border: 2px solid rgba(74,159,212,0.3);
+  border-top-color: var(--blue-light);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  display: none;
+}
+.ai-translate-btn.loading .spinner { display: block; }
+.ai-translate-btn.loading .btn-label { opacity: 0.6; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RIGHT PANEL ── */
+.editor-right {
+  width: 300px;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background: #f8fafd;
+}
+
+.panel-section h4 {
+  font-family: var(--font-display);
+  font-size: 0.72rem; font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cover-preview {
+  width: 100%;
+  height: 130px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+  position: relative;
+}
+.cover-preview img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: none;
+}
+.cover-preview-placeholder {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; color: var(--text-muted);
+  flex-direction: column; gap: 6px;
+}
+.cover-preview-placeholder svg { opacity: 0.4; }
+
+.tag-input-wrap {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.5rem;
+  background: var(--white);
+  min-height: 42px;
+  cursor: text;
+}
+.tag-pill {
+  background: rgba(74,159,212,0.12);
+  color: var(--blue);
+  font-size: 0.75rem; font-weight: 500;
+  padding: 2px 8px 2px 10px;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 4px;
+}
+.tag-pill .remove-tag {
+  cursor: pointer; opacity: 0.5; font-size: 0.9rem; line-height: 1;
+  transition: opacity 0.15s;
+}
+.tag-pill .remove-tag:hover { opacity: 1; }
+.tag-inline-input {
+  border: none; outline: none;
+  font-family: var(--font-body);
+  font-size: 0.8rem; color: var(--navy);
+  min-width: 80px; flex: 1;
+  background: transparent;
+}
+
+/* ── LINKEDIN PANEL ── */
+.linkedin-panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.linkedin-header {
+  background: #0077b5;
+  padding: 0.6rem 1rem;
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 700;
+  color: white;
+  letter-spacing: 0.04em;
+}
+.linkedin-body { padding: 1rem; }
+.linkedin-text {
+  font-size: 0.82rem; line-height: 1.65;
+  color: var(--navy);
+  min-height: 80px;
+  white-space: pre-wrap;
+}
+.linkedin-placeholder {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.82rem;
+}
+.linkedin-actions {
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 0.5rem;
+}
+.btn-gen-linkedin {
+  font-family: var(--font-display);
+  font-size: 0.75rem; font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  background: #0077b5;
+  color: white;
+  border: none;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 5px;
+  transition: background 0.2s;
+  letter-spacing: 0.03em;
+}
+.btn-gen-linkedin:hover { background: #005fa3; }
+.btn-copy-linkedin {
+  font-family: var(--font-display);
+  font-size: 0.75rem; font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+  letter-spacing: 0.03em;
+}
+.btn-copy-linkedin:hover { color: var(--navy); border-color: var(--navy); }
+
+/* ── PREVIEW VIEW ── */
+.preview-view { display: none; flex: 1; flex-direction: column; }
+.preview-view.active { display: flex; }
+
+.preview-toolbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.preview-toolbar span {
+  font-size: 0.78rem; color: var(--text-muted);
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.lang-select-preview {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 600;
+  padding: 0.3rem 0.7rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--border);
+  color: var(--navy);
+  background: var(--white);
+}
+.btn-export-html {
+  margin-left: auto;
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 700;
+  padding: 0.4rem 1.1rem;
+  border-radius: 20px;
+  background: var(--navy);
+  color: white;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: background 0.2s;
+}
+.btn-export-html:hover { background: var(--blue); }
+
+.preview-frame {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--off-white);
+  padding: 3rem 2rem;
+}
+
+.preview-article {
+  max-width: 760px;
+  margin: 0 auto;
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.preview-cover {
+  width: 100%; height: 300px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  position: relative;
+  overflow: hidden;
+}
+.preview-cover img { width: 100%; height: 100%; object-fit: cover; display: none; }
+.preview-cover-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(26,46,74,0.7) 0%, transparent 60%);
+}
+
+.preview-body {
+  padding: 2.5rem 3rem;
+}
+.preview-tags {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-bottom: 1rem;
+}
+.preview-tag {
+  font-size: 0.7rem; font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(74,159,212,0.1);
+  color: var(--blue);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.preview-title {
+  font-family: var(--font-display);
+  font-size: 2rem; font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+.preview-meta {
+  font-size: 0.8rem; color: var(--text-muted);
+  display: flex; align-items: center; gap: 1rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.preview-excerpt {
+  font-size: 1.05rem; font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.75;
+  font-style: italic;
+  margin-bottom: 2rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--blue-light);
+}
+.preview-content {
+  font-size: 0.95rem; line-height: 1.8;
+  color: #2a3d55;
+}
+.preview-content h2 { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; color: var(--navy); margin: 2rem 0 0.75rem; }
+.preview-content h3 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 600; color: var(--navy-mid); margin: 1.5rem 0 0.5rem; }
+.preview-content p { margin-bottom: 1rem; }
+.preview-content ul, .preview-content ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+.preview-content li { margin-bottom: 0.4rem; }
+.preview-content blockquote {
+  border-left: 3px solid var(--blue-light);
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin: 1.5rem 0;
+}
+
+/* ── BLOG LIST VIEW ── */
+.blog-list-view { display: none; flex: 1; flex-direction: column; }
+.blog-list-view.active { display: flex; }
+
+.blog-list-toolbar {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.blog-list-toolbar h2 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--navy);
+}
+
+.blog-grid {
+  flex: 1;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.blog-card {
+  background: var(--white);
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.blog-card:hover { border-color: var(--blue-light); transform: translateY(-2px); }
+
+.blog-card-cover {
+  width: 100%; height: 140px;
+  background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+  overflow: hidden;
+}
+.blog-card-cover img { width: 100%; height: 100%; object-fit: cover; display: none; }
+
+.blog-card-body {
+  padding: 1.25rem;
+}
+.blog-card-tags {
+  display: flex; flex-wrap: wrap; gap: 5px;
+  margin-bottom: 0.6rem;
+}
+.blog-card-tag {
+  font-size: 0.65rem; font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(74,159,212,0.1);
+  color: var(--blue);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.blog-card-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem; font-weight: 700;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  margin-bottom: 0.4rem;
+}
+.blog-card-excerpt {
+  font-size: 0.8rem; line-height: 1.55;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+.blog-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+.blog-card-date { font-size: 0.72rem; color: var(--text-muted); }
+.blog-card-langs {
+  display: flex; gap: 3px;
+  font-size: 0.7rem;
+}
+.lang-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700;
+  color: var(--text-muted);
+}
+.lang-dot.has-content {
+  background: rgba(74,159,212,0.15);
+  border-color: var(--blue-light);
+  color: var(--blue);
+}
+
+/* ── EXPORT MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(10,20,40,0.6);
+  z-index: 500;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 16px;
+  width: 700px;
+  max-width: 95vw;
+  max-height: 85vh;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 1rem; font-weight: 700;
+  color: var(--navy);
+}
+.modal-close {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: pointer;
+  font-size: 1rem; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.modal-close:hover { background: var(--off-white); }
+
+.modal-body {
+  flex: 1; overflow-y: auto;
+  padding: 1.25rem 1.5rem;
+}
+.code-block {
+  background: #0d1b2e;
+  color: #7bc8e8;
+  font-family: 'Courier New', monospace;
+  font-size: 0.78rem;
+  line-height: 1.6;
+  padding: 1.25rem;
+  border-radius: 10px;
+  overflow-x: auto;
+  white-space: pre;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex; gap: 0.5rem; justify-content: flex-end;
+}
+.btn-copy-code {
+  font-family: var(--font-display);
+  font-size: 0.78rem; font-weight: 700;
+  padding: 0.5rem 1.25rem;
+  border-radius: 20px;
+  background: var(--navy);
+  color: white; border: none;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-copy-code:hover { background: var(--blue); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 1.5rem; right: 1.5rem;
+  background: var(--navy);
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.82rem; font-weight: 600;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  z-index: 999;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── EMPTY STATE ── */
+.empty-state {
+  flex: 1;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+  text-align: center;
+  padding: 3rem;
+}
+.empty-state svg { opacity: 0.25; }
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.1rem; font-weight: 700;
+  color: var(--navy);
+}
+.empty-state p { font-size: 0.875rem; line-height: 1.6; max-width: 320px; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <img src="https://static.wixstatic.com/media/6a523f_c969e91d13fe4bf1b0d5fd2daaa0f430~mv2.jpg" alt="Preventos">
+  </div>
+  <div class="topbar-title">Blog Studio</div>
+  <a href="../index.html" style="font-family:var(--font-display);font-size:.75rem;font-weight:600;color:var(--text-muted);text-decoration:none;margin-left:.5rem;letter-spacing:.04em;">← Back to site</a>
+  <div class="topbar-tabs">
+    <button class="topbar-tab active" onclick="switchView('editor')">✏️ Editor</button>
+    <button class="topbar-tab" onclick="switchView('preview')">👁 Preview</button>
+    <button class="topbar-tab" onclick="switchView('posts')">📚 All Posts</button>
+  </div>
+</div>
+
+<div class="app-body">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">
+      <span>Posts</span>
+      <button class="btn-new-post" onclick="newPost()">+ New Post</button>
+    </div>
+    <div class="post-list" id="postList"></div>
+    <div class="sidebar-footer">
+      Posts are saved locally in your browser.<br>Export HTML to publish to your website.
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content" id="mainContent">
+
+    <!-- EDITOR VIEW -->
+    <div class="editor-view active" id="editorView">
+
+      <div class="editor-toolbar">
+        <div class="toolbar-group">
+          <button class="tbtn" title="Bold" onclick="fmt('bold')"><b>B</b></button>
+          <button class="tbtn" title="Italic" onclick="fmt('italic')"><i>I</i></button>
+          <button class="tbtn" title="Underline" onclick="fmt('underline')"><u>U</u></button>
+        </div>
+        <div class="toolbar-group">
+          <button class="tbtn" title="H2" onclick="fmt('formatBlock','h2')" style="font-size:0.72rem">H2</button>
+          <button class="tbtn" title="H3" onclick="fmt('formatBlock','h3')" style="font-size:0.72rem">H3</button>
+          <button class="tbtn" title="Paragraph" onclick="fmt('formatBlock','p')" style="font-size:0.72rem">P</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="tbtn" title="Bullet list" onclick="fmt('insertUnorderedList')">• —</button>
+          <button class="tbtn" title="Numbered list" onclick="fmt('insertOrderedList')">1.</button>
+          <button class="tbtn" title="Blockquote" onclick="fmt('formatBlock','blockquote')" style="font-size:0.9rem">"</button>
+        </div>
+        <div class="toolbar-group">
+          <button class="tbtn" title="Link" onclick="insertLink()">🔗</button>
+          <button class="tbtn" title="Clear formatting" onclick="fmt('removeFormat')" style="font-size:0.7rem">Tx</button>
+        </div>
+        <div class="toolbar-actions">
+          <button class="btn-save" onclick="savePost()">Save draft</button>
+          <button class="btn-publish" onclick="publishPost()">Publish ✓</button>
+        </div>
+      </div>
+
+      <div class="editor-area">
+        <div class="editor-left">
+
+          <!-- Title -->
+          <div>
+            <label class="field-label">Post title</label>
+            <input type="text" class="title-input" id="postTitle" placeholder="Enter your blog post title…">
+          </div>
+
+          <!-- Excerpt -->
+          <div>
+            <label class="field-label">Excerpt / Summary</label>
+            <textarea id="postExcerpt" rows="2" placeholder="A short summary shown in the blog listing and LinkedIn post…" style="resize:vertical;"></textarea>
+          </div>
+
+          <!-- Language tabs -->
+          <div>
+            <label class="field-label">Content — Language Versions</label>
+            <div class="lang-tabs">
+              <button class="lang-tab active" onclick="switchLang('en')" id="tab-en">
+                <span class="lang-flag">🇬🇧</span> EN
+              </button>
+              <button class="lang-tab" onclick="switchLang('fi')" id="tab-fi">
+                <span class="lang-flag">🇫🇮</span> FI
+                <button class="ai-translate-btn" id="translateBtnFi" onclick="event.stopPropagation(); translateTo('fi')" style="padding:1px 6px;font-size:0.65rem;margin-left:4px;">
+                  <span class="spinner"></span>
+                  <span class="btn-label">AI ✦</span>
+                </button>
+              </button>
+              <button class="lang-tab" onclick="switchLang('sv')" id="tab-sv">
+                <span class="lang-flag">🇸🇪</span> SV
+                <button class="ai-translate-btn" id="translateBtnSv" onclick="event.stopPropagation(); translateTo('sv')" style="padding:1px 6px;font-size:0.65rem;margin-left:4px;">
+                  <span class="spinner"></span>
+                  <span class="btn-label">AI ✦</span>
+                </button>
+              </button>
+            </div>
+
+            <div class="lang-panel active" id="panel-en">
+              <div class="rich-editor" id="editor-en" contenteditable="true"
+                data-placeholder="Write your blog post content here. Use the toolbar above to add headings, lists, and formatting…"></div>
+            </div>
+
+            <div class="lang-panel" id="panel-fi">
+              <div class="rich-editor" id="editor-fi" contenteditable="true"
+                data-placeholder="Suomenkielinen versio. Klikkaa 'AI ✦' -nappia automaattiseen käännökseen englanninkielisestä sisällöstä…"></div>
+            </div>
+
+            <div class="lang-panel" id="panel-sv">
+              <div class="rich-editor" id="editor-sv" contenteditable="true"
+                data-placeholder="Svensk version. Klicka på 'AI ✦' för automatisk översättning från det engelska innehållet…"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT PANEL -->
+        <div class="editor-right">
+
+          <!-- Cover image -->
+          <div class="panel-section">
+            <h4>Cover image</h4>
+            <div class="cover-preview" id="coverPreview">
+              <img id="coverImg" src="" alt="">
+              <div class="cover-preview-placeholder" id="coverPlaceholder">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#6b8aaa" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg>
+                No image
+              </div>
+            </div>
+            <input type="text" id="coverUrl" placeholder="Paste image URL…" oninput="updateCover(this.value)">
+          </div>
+
+          <!-- Tags -->
+          <div class="panel-section">
+            <h4>Tags</h4>
+            <div class="tag-input-wrap" id="tagWrap" onclick="document.getElementById('tagInput').focus()">
+              <input class="tag-inline-input" id="tagInput" placeholder="Add tag, press Enter…"
+                onkeydown="handleTagInput(event)">
+            </div>
+          </div>
+
+          <!-- Post settings -->
+          <div class="panel-section">
+            <h4>Settings</h4>
+            <label class="field-label">Author</label>
+            <input type="text" id="postAuthor" value="Pasi Pajula" style="margin-bottom:0.75rem;">
+            <label class="field-label">Status</label>
+            <select id="postStatus">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+
+          <!-- LinkedIn -->
+          <div class="panel-section">
+            <h4>LinkedIn post</h4>
+            <div class="linkedin-panel">
+              <div class="linkedin-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                LinkedIn
+              </div>
+              <div class="linkedin-body">
+                <div id="linkedinText" class="linkedin-placeholder">Generate a LinkedIn post from your blog content using AI.</div>
+              </div>
+              <div class="linkedin-actions">
+                <button class="btn-gen-linkedin" onclick="generateLinkedIn()">
+                  <span id="liSpinner" class="spinner" style="display:none;width:10px;height:10px;border:2px solid rgba(255,255,255,0.3);border-top-color:white;border-radius:50%;animation:spin 0.7s linear infinite;"></span>
+                  ✦ Generate with AI
+                </button>
+                <button class="btn-copy-linkedin" onclick="copyLinkedIn()">Copy</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW VIEW -->
+    <div class="preview-view" id="previewView">
+      <div class="preview-toolbar">
+        <span>Preview</span>
+        <select class="lang-select-preview" onchange="renderPreview(this.value)" id="previewLangSelect">
+          <option value="en">🇬🇧 English</option>
+          <option value="fi">🇫🇮 Finnish</option>
+          <option value="sv">🇸🇪 Swedish</option>
+        </select>
+        <button class="btn-export-html" onclick="exportHtml()">Export HTML card</button>
+      </div>
+      <div class="preview-frame">
+        <div id="previewContent"></div>
+      </div>
+    </div>
+
+    <!-- ALL POSTS VIEW -->
+    <div class="blog-list-view" id="postsView">
+      <div class="blog-list-toolbar">
+        <h2>All Posts</h2>
+      </div>
+      <div class="blog-grid" id="blogGrid"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="modal-overlay" id="exportModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>HTML Blog Card — Copy & Paste to your website</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="code-block" id="exportCode"></div>
+    </div>
+    <div class="modal-footer">
+      <button class="modal-close" onclick="closeModal()" style="padding:0.5rem 1rem;border-radius:20px;font-family:var(--font-display);font-size:0.78rem;font-weight:600;">Close</button>
+      <button class="btn-copy-code" onclick="copyExportCode()">Copy HTML</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="../js/posts.js"></script>
+<script>
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let posts = JSON.parse(localStorage.getItem('preventos_posts') || '[]');
+let activePostId = null;
+let activeLang = 'en';
+let tags = [];
+
+function generateId() {
+  return 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2,7);
+}
+
+function getToday() {
+  return new Date().toLocaleDateString('en-GB', { day:'2-digit', month:'short', year:'numeric' });
+}
+
+// ─── VIEWS ────────────────────────────────────────────────────────────────────
+function switchView(view) {
+  ['editor','preview','posts'].forEach(v => {
+    document.getElementById(v+'View').classList.toggle('active', v === view);
+  });
+  document.querySelectorAll('.topbar-tab').forEach((t,i) => {
+    t.classList.toggle('active', ['editor','preview','posts'][i] === view);
+  });
+  if (view === 'preview') renderPreview(document.getElementById('previewLangSelect').value);
+  if (view === 'posts') renderBlogGrid();
+}
+
+// ─── POST LIST SIDEBAR ────────────────────────────────────────────────────────
+function renderPostList() {
+  const list = document.getElementById('postList');
+  if (posts.length === 0) {
+    list.innerHTML = '<div style="padding:1.5rem 1.25rem;color:#6b8aaa;font-size:0.8rem;line-height:1.6;">No posts yet.<br>Click "+ New Post" to start writing.</div>';
+    return;
+  }
+  list.innerHTML = posts.slice().reverse().map(p => `
+    <div class="post-item ${p.id === activePostId ? 'active' : ''}" onclick="loadPost('${p.id}')">
+      <div class="post-item-title">${p.title || 'Untitled'}</div>
+      <div class="post-item-meta">
+        <span class="post-item-date">${p.date}</span>
+        <span class="status-badge status-${p.status}">${p.status}</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── NEW POST ─────────────────────────────────────────────────────────────────
+function newPost() {
+  saveCurrentPost();
+  const id = generateId();
+  const post = { id, title:'', excerpt:'', content:{ en:'', fi:'', sv:'' }, coverUrl:'', tags:[], author:'Pasi Pajula', status:'draft', date:getToday(), linkedin:'' };
+  posts.push(post);
+  savePosts();
+  loadPost(id);
+  switchView('editor');
+}
+
+// ─── LOAD POST ────────────────────────────────────────────────────────────────
+function loadPost(id) {
+  saveCurrentPost();
+  activePostId = id;
+  const p = posts.find(x => x.id === id);
+  if (!p) return;
+
+  document.getElementById('postTitle').value = p.title || '';
+  document.getElementById('postExcerpt').value = p.excerpt || '';
+  document.getElementById('editor-en').innerHTML = p.content.en || '';
+  document.getElementById('editor-fi').innerHTML = p.content.fi || '';
+  document.getElementById('editor-sv').innerHTML = p.content.sv || '';
+  document.getElementById('coverUrl').value = p.coverUrl || '';
+  document.getElementById('postAuthor').value = p.author || 'Pasi Pajula';
+  document.getElementById('postStatus').value = p.status || 'draft';
+  updateCover(p.coverUrl || '');
+
+  // Tags
+  tags = [...(p.tags || [])];
+  renderTags();
+
+  // LinkedIn
+  const liEl = document.getElementById('linkedinText');
+  if (p.linkedin) {
+    liEl.textContent = p.linkedin;
+    liEl.className = 'linkedin-text';
+  } else {
+    liEl.textContent = 'Generate a LinkedIn post from your blog content using AI.';
+    liEl.className = 'linkedin-placeholder';
+  }
+
+  renderPostList();
+  switchView('editor');
+}
+
+// ─── SAVE CURRENT POST ────────────────────────────────────────────────────────
+function saveCurrentPost() {
+  if (!activePostId) return;
+  const p = posts.find(x => x.id === activePostId);
+  if (!p) return;
+  p.title = document.getElementById('postTitle').value;
+  p.excerpt = document.getElementById('postExcerpt').value;
+  p.content = {
+    en: document.getElementById('editor-en').innerHTML,
+    fi: document.getElementById('editor-fi').innerHTML,
+    sv: document.getElementById('editor-sv').innerHTML,
+  };
+  p.coverUrl = document.getElementById('coverUrl').value;
+  p.author = document.getElementById('postAuthor').value;
+  p.status = document.getElementById('postStatus').value;
+  p.tags = [...tags];
+  const liEl = document.getElementById('linkedinText');
+  p.linkedin = liEl.classList.contains('linkedin-placeholder') ? '' : liEl.textContent;
+  savePosts();
+}
+
+function savePost() {
+  saveCurrentPost();
+  renderPostList();
+  showToast('Draft saved ✓');
+}
+
+function publishPost() {
+  document.getElementById('postStatus').value = 'published';
+  saveCurrentPost();
+  renderPostList();
+  showToast('Post published! ✓');
+}
+
+function savePosts() {
+  localStorage.setItem('preventos_posts', JSON.stringify(posts));
+}
+
+// ─── LANG TABS ────────────────────────────────────────────────────────────────
+function switchLang(lang) {
+  activeLang = lang;
+  ['en','fi','sv'].forEach(l => {
+    document.getElementById('tab-'+l).classList.toggle('active', l === lang);
+    document.getElementById('panel-'+l).classList.toggle('active', l === lang);
+  });
+}
+
+// ─── TOOLBAR ─────────────────────────────────────────────────────────────────
+function fmt(cmd, val) {
+  const editor = document.getElementById('editor-'+activeLang);
+  editor.focus();
+  document.execCommand(cmd, false, val || null);
+}
+
+function insertLink() {
+  const url = prompt('Enter URL:');
+  if (url) document.execCommand('createLink', false, url);
+}
+
+// ─── COVER IMAGE ─────────────────────────────────────────────────────────────
+function updateCover(url) {
+  const img = document.getElementById('coverImg');
+  const ph = document.getElementById('coverPlaceholder');
+  if (url && url.trim()) {
+    img.src = url.trim();
+    img.style.display = 'block';
+    ph.style.display = 'none';
+  } else {
+    img.style.display = 'none';
+    ph.style.display = 'flex';
+  }
+}
+
+// ─── TAGS ─────────────────────────────────────────────────────────────────────
+function handleTagInput(e) {
+  if (e.key === 'Enter' || e.key === ',') {
+    e.preventDefault();
+    const val = e.target.value.trim().replace(/,$/, '');
+    if (val && !tags.includes(val)) { tags.push(val); renderTags(); }
+    e.target.value = '';
+  }
+  if (e.key === 'Backspace' && e.target.value === '' && tags.length) {
+    tags.pop(); renderTags();
+  }
+}
+
+function renderTags() {
+  const wrap = document.getElementById('tagWrap');
+  const input = document.getElementById('tagInput');
+  wrap.innerHTML = '';
+  tags.forEach((t, i) => {
+    const pill = document.createElement('span');
+    pill.className = 'tag-pill';
+    pill.innerHTML = `${t}<span class="remove-tag" onclick="removeTag(${i})">×</span>`;
+    wrap.appendChild(pill);
+  });
+  wrap.appendChild(input);
+}
+
+function removeTag(i) { tags.splice(i, 1); renderTags(); }
+
+// ─── AI TRANSLATE ─────────────────────────────────────────────────────────────
+async function translateTo(targetLang) {
+  const enContent = document.getElementById('editor-en').innerHTML;
+  const enTitle = document.getElementById('postTitle').value;
+  const enExcerpt = document.getElementById('postExcerpt').value;
+  if (!enContent && !enTitle) { showToast('Write English content first'); return; }
+
+  const btn = document.getElementById('translateBtn' + targetLang.charAt(0).toUpperCase() + targetLang.slice(1));
+  btn.classList.add('loading');
+
+  const langNames = { fi: 'Finnish', sv: 'Swedish' };
+  const langName = langNames[targetLang];
+
+  const prompt = `You are a professional translator for Preventos Informatics, a Finnish IoT water monitoring company.
+
+Translate the following blog post from English to ${langName}. Maintain the professional, technical yet accessible tone. Preserve all HTML tags exactly as they are — only translate the text content between tags.
+
+Title: ${enTitle}
+Excerpt: ${enExcerpt}
+Content HTML:
+${enContent}
+
+Respond in this exact JSON format (no markdown, no extra text):
+{"title":"...","excerpt":"...","content":"..."}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const raw = data.content[0].text;
+    const parsed = JSON.parse(raw);
+
+    if (targetLang === 'fi' || targetLang === 'sv') {
+      document.getElementById('editor-'+targetLang).innerHTML = parsed.content || '';
+    }
+    switchLang(targetLang);
+    showToast(`Translated to ${langName} ✓`);
+  } catch(e) {
+    showToast('Translation failed — check API');
+    console.error(e);
+  }
+  btn.classList.remove('loading');
+}
+
+// ─── LINKEDIN GENERATOR ───────────────────────────────────────────────────────
+async function generateLinkedIn() {
+  const title = document.getElementById('postTitle').value;
+  const excerpt = document.getElementById('postExcerpt').value;
+  const content = document.getElementById('editor-en').innerText;
+
+  if (!title && !content) { showToast('Write some content first'); return; }
+
+  const spinner = document.getElementById('liSpinner');
+  spinner.style.display = 'block';
+
+  const prompt = `You are a LinkedIn content expert for Preventos Informatics, a Finnish IoT company specialising in real-time monitoring of water distribution networks, sewer systems, and stormwater infrastructure.
+
+Write a compelling LinkedIn post based on this blog post. Guidelines:
+- 150-250 words
+- Professional but engaging and human tone
+- Start with a hook (a question, bold statement, or surprising fact)
+- Mention the core insight or takeaway from the article
+- Include 3-5 relevant hashtags at the end (e.g. #WaterTech #IoT #DigitalWater #SmartInfrastructure #Preventos)
+- End with a clear call to action (read the article, comment, connect)
+- Do NOT use emojis excessively — max 1-2 subtle ones
+- Write in English
+
+Blog title: ${title}
+Excerpt: ${excerpt}
+Content summary: ${content.slice(0, 800)}
+
+Output only the LinkedIn post text, nothing else.`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        messages: [{ role: 'user', content: prompt }]
+      })
+    });
+    const data = await res.json();
+    const text = data.content[0].text;
+    const liEl = document.getElementById('linkedinText');
+    liEl.textContent = text;
+    liEl.className = 'linkedin-text';
+    if (activePostId) {
+      const p = posts.find(x => x.id === activePostId);
+      if (p) { p.linkedin = text; savePosts(); }
+    }
+    showToast('LinkedIn post generated ✓');
+  } catch(e) {
+    showToast('Generation failed — check API');
+    console.error(e);
+  }
+  spinner.style.display = 'none';
+}
+
+function copyLinkedIn() {
+  const liEl = document.getElementById('linkedinText');
+  if (liEl.classList.contains('linkedin-placeholder')) { showToast('Generate a post first'); return; }
+  navigator.clipboard.writeText(liEl.textContent).then(() => showToast('Copied to clipboard ✓'));
+}
+
+// ─── PREVIEW ──────────────────────────────────────────────────────────────────
+function renderPreview(lang) {
+  if (!activePostId) {
+    document.getElementById('previewContent').innerHTML = `<div class="empty-state"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>No post selected</h3><p>Select or create a post to preview it here.</p></div>`;
+    return;
+  }
+  const p = posts.find(x => x.id === activePostId);
+  if (!p) return;
+
+  const content = p.content[lang] || p.content.en || '';
+  const title = p.title || 'Untitled';
+  const tagsHtml = (p.tags||[]).map(t => `<span class="preview-tag">${t}</span>`).join('');
+  const coverHtml = p.coverUrl
+    ? `<img src="${p.coverUrl}" style="width:100%;height:300px;object-fit:cover;display:block;">`
+    : `<div style="width:100%;height:300px;background:linear-gradient(135deg,#1a2e4a 0%,#2c6fad 100%);display:flex;align-items:center;justify-content:center;"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="rgba(123,200,232,0.4)" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21,15 16,10 5,21"/></svg></div>`;
+
+  document.getElementById('previewContent').innerHTML = `
+    <div class="preview-article">
+      ${coverHtml}
+      <div class="preview-body">
+        <div class="preview-tags">${tagsHtml}</div>
+        <h1 class="preview-title">${title}</h1>
+        <div class="preview-meta">
+          <span>By ${p.author || 'Preventos'}</span>
+          <span>·</span>
+          <span>${p.date}</span>
+          <span>·</span>
+          <span class="status-badge status-${p.status}">${p.status}</span>
+        </div>
+        ${p.excerpt ? `<div class="preview-excerpt">${p.excerpt}</div>` : ''}
+        <div class="preview-content">${content || '<p style="color:#aab;font-style:italic;">No content yet for this language.</p>'}</div>
+      </div>
+    </div>`;
+}
+
+// ─── BLOG GRID ────────────────────────────────────────────────────────────────
+function renderBlogGrid() {
+  const grid = document.getElementById('blogGrid');
+  if (posts.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><h3>No posts yet</h3><p>Click "+ New Post" in the sidebar to start writing.</p></div>`;
+    return;
+  }
+  grid.innerHTML = posts.slice().reverse().map(p => {
+    const tagsHtml = (p.tags||[]).slice(0,3).map(t => `<span class="blog-card-tag">${t}</span>`).join('');
+    const langs = ['en','fi','sv'].map(l => `<span class="lang-dot ${p.content[l] ? 'has-content' : ''}">${l.toUpperCase()}</span>`).join('');
+    const cover = p.coverUrl
+      ? `<img src="${p.coverUrl}" style="width:100%;height:140px;object-fit:cover;display:block;" onerror="this.style.display='none'">`
+      : '';
+    return `
+      <div class="blog-card" onclick="loadPost('${p.id}')">
+        <div class="blog-card-cover">${cover}</div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags">${tagsHtml}</div>
+          <div class="blog-card-title">${p.title || 'Untitled'}</div>
+          <div class="blog-card-excerpt">${p.excerpt || 'No excerpt.'}</div>
+          <div class="blog-card-footer">
+            <span class="blog-card-date">${p.date} · <span class="status-badge status-${p.status}">${p.status}</span></span>
+            <div class="blog-card-langs">${langs}</div>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+// ─── EXPORT HTML ──────────────────────────────────────────────────────────────
+function exportHtml() {
+  if (!activePostId) { showToast('No post selected'); return; }
+  const p = posts.find(x => x.id === activePostId);
+  if (!p) return;
+  const tagsHtml = (p.tags||[]).map(t => `<span style="font-size:0.65rem;font-weight:600;padding:2px 8px;border-radius:10px;background:rgba(74,159,212,0.1);color:#2c6fad;letter-spacing:0.05em;text-transform:uppercase;">${t}</span>`).join('');
+  const code = `<!-- Preventos Blog Card — copy into your website's blog section -->
+<a href="/blog/${p.id}" style="text-decoration:none;">
+  <div style="background:#fff;border-radius:14px;border:1px solid #dde8f2;overflow:hidden;cursor:pointer;transition:border-color .2s,transform .2s;font-family:'Open Sans',sans-serif;">
+    ${p.coverUrl ? `<img src="${p.coverUrl}" alt="${p.title}" style="width:100%;height:200px;object-fit:cover;display:block;">` : `<div style="width:100%;height:200px;background:linear-gradient(135deg,#1a2e4a,#2c6fad);"></div>`}
+    <div style="padding:1.25rem;">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:0.6rem;">${tagsHtml}</div>
+      <h3 style="font-family:'Raleway',sans-serif;font-size:1rem;font-weight:700;color:#1a2e4a;letter-spacing:-0.02em;line-height:1.3;margin:0 0 0.4rem;">${p.title}</h3>
+      <p style="font-size:0.82rem;line-height:1.55;color:#6b8aaa;margin:0 0 0.75rem;">${p.excerpt}</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:0.75rem;border-top:1px solid #dde8f2;">
+        <span style="font-size:0.72rem;color:#6b8aaa;">${p.date} · ${p.author}</span>
+        <span style="font-size:0.72rem;font-weight:600;color:#4a9fd4;">Read more →</span>
+      </div>
+    </div>
+  </div>
+</a>`;
+  document.getElementById('exportCode').textContent = code;
+  document.getElementById('exportModal').classList.add('active');
+}
+
+function closeModal() { document.getElementById('exportModal').classList.remove('active'); }
+function copyExportCode() {
+  navigator.clipboard.writeText(document.getElementById('exportCode').textContent)
+    .then(() => showToast('HTML copied ✓'));
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+function init() {
+  renderPostList();
+  if (posts.length > 0) {
+    loadPost(posts[posts.length - 1].id);
+  }
+  // Auto-save every 30 seconds
+  setInterval(() => { if (activePostId) saveCurrentPost(); }, 30000);
+}
+
+// Close modal on overlay click
+document.getElementById('exportModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+
+init();
+</script>
+</body>
+</html>

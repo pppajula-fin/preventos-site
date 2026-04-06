@@ -1,0 +1,158 @@
+/* ============================================================
+   Preventos Informatics — Shared Stylesheet
+   Brand colours extracted from company logo
+   ============================================================ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:        #1a2e4a;
+  --navy-mid:    #1e3a5f;
+  --blue:        #2c6fad;
+  --blue-light:  #4a9fd4;
+  --cyan:        #7bc8e8;
+  --cyan-dim:    #5aafe0;
+  --white:       #ffffff;
+  --off-white:   #f2f7fb;
+  --text-muted:  #6b8aaa;
+  --text-light:  #b8d4e8;
+  --border:      rgba(74,159,212,0.22);
+  --font-display: 'Raleway', sans-serif;
+  --font-body:    'Open Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--navy);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  height: 72px;
+  background: rgba(22, 38, 65, 0.93);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(123,200,232,0.15);
+}
+.nav-logo { display: flex; align-items: center; text-decoration: none; }
+.nav-logo img {
+  height: 52px; width: auto;
+  mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.05);
+}
+.nav-links { display: flex; align-items: center; gap: 0.25rem; list-style: none; }
+.nav-links a {
+  font-family: var(--font-body); font-size: 0.875rem; font-weight: 400;
+  color: var(--text-light); text-decoration: none;
+  padding: 0.5rem 0.9rem; border-radius: 6px;
+  transition: color 0.2s, background 0.2s;
+}
+.nav-links a:hover { color: var(--white); background: rgba(255,255,255,0.06); }
+.nav-links a.active { color: var(--white); border-bottom: 2px solid var(--cyan); border-radius: 0; }
+.nav-cta {
+  background: transparent; border: 1.5px solid var(--cyan); color: var(--cyan);
+  font-family: var(--font-display); font-size: 0.875rem; font-weight: 600;
+  padding: 0.5rem 1.25rem; border-radius: 40px; cursor: pointer;
+  transition: background 0.2s, color 0.2s; letter-spacing: 0.03em;
+  text-decoration: none; display: inline-block;
+}
+.nav-cta:hover { background: var(--cyan); color: var(--navy); }
+
+/* ── BUTTONS ── */
+.btn-primary {
+  background: var(--cyan); color: var(--navy);
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 700;
+  padding: 0.75rem 2rem; border-radius: 40px; border: none;
+  cursor: pointer; letter-spacing: 0.02em;
+  transition: background 0.2s, transform 0.15s;
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { background: var(--blue-light); transform: translateY(-1px); }
+.btn-secondary {
+  background: transparent; color: var(--white);
+  font-family: var(--font-display); font-size: 0.9rem; font-weight: 600;
+  padding: 0.75rem 2rem; border-radius: 40px;
+  border: 1.5px solid rgba(255,255,255,0.25); cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+  text-decoration: none; display: inline-block;
+}
+.btn-secondary:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+/* ── SHARED SECTION STYLES ── */
+.section { padding: 6rem 4rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: var(--font-body); font-size: 0.75rem; font-weight: 500;
+  letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--blue-light); margin-bottom: 1rem;
+}
+.section-title {
+  font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800; color: var(--navy); letter-spacing: -0.03em;
+  line-height: 1.1; margin-bottom: 1.25rem;
+}
+.section-lead {
+  font-size: 1.05rem; line-height: 1.75; font-weight: 300;
+  color: #4a6080; max-width: 700px; margin-bottom: 3rem;
+}
+
+/* ── DARK BAND ── */
+.dark-band { background: var(--navy); padding: 6rem 4rem; }
+.dark-band .section-title { color: var(--white); }
+.dark-band .section-lead  { color: var(--text-light); }
+.dark-band .section-label { color: var(--cyan); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--navy); padding: 3rem 4rem 2rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.footer-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.06); gap: 3rem;
+}
+.footer-logo img {
+  height: 48px; width: auto; mix-blend-mode: screen;
+  filter: brightness(1.2) contrast(1.05); margin-bottom: 0.75rem; display: block;
+}
+.footer-tagline { font-size: 0.8rem; font-weight: 300; color: var(--text-muted); line-height: 1.6; max-width: 200px; }
+.footer-nav-group h5 {
+  font-family: var(--font-display); font-size: 0.75rem; font-weight: 700;
+  color: var(--white); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem;
+}
+.footer-nav-group ul { list-style: none; }
+.footer-nav-group ul li { margin-bottom: 0.4rem; }
+.footer-nav-group ul li a {
+  font-size: 0.85rem; font-weight: 300; color: var(--text-muted);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-nav-group ul li a:hover { color: var(--white); }
+.footer-bottom {
+  max-width: 1200px; margin: 1.5rem auto 0;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-copy { font-size: 0.8rem; font-weight: 300; color: var(--text-muted); }
+.footer-contact a { font-size: 0.8rem; font-weight: 400; color: var(--cyan); text-decoration: none; }
+
+/* ── TAGS ── */
+.tag-water       { background: #e1f0fa; color: #185fa5; }
+.tag-stormwater  { background: #e1f5f0; color: #0f6e56; }
+.tag-wastewater  { background: #faeeda; color: #854f0b; }
+.tag-heating     { background: #fde8e8; color: #9b1c1c; }
+.tag-iot         { background: #ede9fe; color: #5b21b6; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  nav .nav-links { display: none; }
+  .section, .dark-band { padding: 4rem 1.5rem; }
+  .footer-inner { flex-direction: column; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+}
